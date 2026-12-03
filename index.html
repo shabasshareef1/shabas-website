@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHABAS SHAREEF MTP — Creative Portfolio</title>
+
+  <!-- Google Fonts: Roboto Mono for code/labels, Outfit & Plus Jakarta Sans for display/body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace'],
+          },
+          colors: {
+            bgMain: '#14121c',
+            bgDeep: '#0f0d15',
+            accent: '#5918df',
+            accentBright: '#8b5cf6',
+            muted: '#988e9f',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       BASE & ATMOSPHERE
+    ========================================================= */
+    html, body {
+      background-color: #14121c;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dark grid background texture */
+    .yasio-grid {
+      background-image:
+        linear-gradient(to right, rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0d15;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2446;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5918df;
+    }
+
+    /* =========================================================
+       WATERMARK VIGNETTE & FILTERS
+    ========================================================= */
+    .watermark-vignette {
+      background:
+        radial-gradient(circle at 55% 42%, rgba(20, 18, 28, 0.25) 0%, rgba(15, 13, 21, 0.85) 68%, #0f0d15 100%),
+        linear-gradient(to bottom, #0f0d15 0%, transparent 18%, transparent 82%, #0f0d15 100%);
+    }
+
+    .watermark-duotone {
+      filter: grayscale(100%) contrast(1.15) sepia(45%) hue-rotate(232deg) saturate(260%);
+    }
+    .watermark-grayscale {
+      filter: grayscale(100%) contrast(1.15);
+    }
+    .watermark-natural {
+      filter: grayscale(0%) contrast(1.05);
+    }
+
+    /* =========================================================
+       TIMELINE SPINE & GLOWING NODES
+    ========================================================= */
+    .timeline-spine {
+      background: linear-gradient(
+        to bottom,
+        rgba(89, 24, 223, 0.15) 0%,
+        rgba(139, 92, 246, 0.75) 15%,
+        rgba(89, 24, 223, 0.75) 85%,
+        rgba(89, 24, 223, 0.1) 100%
+      );
+      box-shadow: 0 0 14px rgba(89, 24, 223, 0.55);
+    }
+
+    .timeline-node {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #14121c;
+      border: 2px solid #5918df;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+    }
+    .timeline-node.active {
+      border-color: #c4b5fd;
+      background-color: #5918df;
+      box-shadow: 0 0 16px 4px rgba(139, 92, 246, 0.65);
+      transform: scale(1.18);
+    }
+
+    /* =========================================================
+       KINETIC TEXT & TYPEWRITER
+    ========================================================= */
+    .purple-gradient-text {
+      background: linear-gradient(110deg, #a78bfa 0%, #7c3aed 45%, #c4b5fd 75%, #8b5cf6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 6s linear infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #8b5cf6;
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blinkCursor 0.85s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* =========================================================
+       YASIO.DEV 3D WORK CARDS
+    ========================================================= */
+    .work-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+    }
+    .work-card:hover {
+      box-shadow: 0 25px 60px -15px rgba(89, 24, 223, 0.35);
+    }
+    .work-card-img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-card:hover .work-card-img {
+      transform: scale(1.08);
+    }
+    .work-card-title {
+      transform: translateZ(36px);
+      text-shadow: 0 8px 28px rgba(10, 8, 18, 0.9);
+    }
+
+    /* =========================================================
+       CODE EDITOR ABOUT SECTION
+    ========================================================= */
+    .code-line {
+      display: flex;
+      align-items: flex-start;
+      padding: 2px 12px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+    .code-line:hover {
+      background-color: rgba(139, 92, 246, 0.12);
+    }
+    .line-num {
+      width: 2.25rem;
+      flex-shrink: 0;
+      user-select: none;
+      color: #4b425c;
+      font-size: 0.8rem;
+      padding-top: 2px;
+    }
+    .code-line:hover .line-num {
+      color: #a78bfa;
+    }
+
+    /* Syntax colors */
+    .tok-kw { color: #7c5cff; }      /* class, constructor, return */
+    .tok-fn { color: #e2d9f3; }      /* method names */
+    .tok-cls { color: #facc15; }     /* class name */
+    .tok-str { color: #34d399; }     /* strings */
+    .tok-prop { color: #c084fc; }    /* this.prop */
+    .tok-cmt { color: #675e78; font-style: italic; }
+    .tok-punc { color: #988e9f; }
+
+    /* =========================================================
+       SCROLL REVEAL ANIMATION
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       CUSTOM TRAILING CURSOR (DESKTOP)
+    ========================================================= */
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(139, 92, 246, 0.75);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.3s ease;
+    }
+    #custom-cursor.cursor-expanded {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(89, 24, 223, 0.16);
+      border-color: #c4b5fd;
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #8b5cf6;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.75);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased yasio-grid selection:bg-accent/50 selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- 1. SHABAS SHAREEF PHOTO WATERMARK BACKGROUND LAYER        -->
+  <!-- ========================================================= -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-bgDeep">
+    <img
+      id="watermark-img"
+      src="WhatsApp Image 2026-12-01 at 7.07.38 PM.jpeg"
+      alt="Shabas Shareef MTP Watermark"
+      class="w-full h-full object-cover object-center scale-110 watermark-duotone transition-[opacity,filter] duration-300"
+      style="opacity: 0.14;"
+      onerror="this.classList.add('hidden');"
+    />
+    <div class="absolute inset-0 watermark-vignette"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. INTERACTIVE PARTICLE CONSTELLATION CANVAS              -->
+  <!-- ========================================================= -->
+  <canvas id="particle-canvas" class="fixed inset-0 z-[1] pointer-events-none"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- 3. CUSTOM TRAILING CURSOR (DESKTOP ONLY)                  -->
+  <!-- ========================================================= -->
+  <div id="custom-cursor" class="hidden md:block opacity-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- 4. MINIMAL FIXED TOP NAVBAR                               -->
+  <!-- ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-bgDeep/75 backdrop-blur-xl border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Glowing Monospace Logo -->
+      <a href="#start" class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white hover:text-accentBright transition-colors flex items-center gap-1 interactive">
+        <span class="text-accentBright">&lt;</span>SHABAS<span class="text-accentBright">/&gt;</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs sm:text-sm text-muted">
+        <a href="#start" class="nav-link hover:text-white transition-colors interactive">Start <span class="text-accentBright">/&gt;</span></a>
+        <a href="#skills" class="nav-link hover:text-white transition-colors interactive">Skills <span class="text-accentBright">/&gt;</span></a>
+        <a href="#about" class="nav-link hover:text-white transition-colors interactive">About <span class="text-accentBright">/&gt;</span></a>
+        <a href="#contact" class="nav-link hover:text-white transition-colors interactive">Contact <span class="text-accentBright">/&gt;</span></a>
+      </nav>
+
+      <!-- Watermark Studio Quick Button -->
+      <button
+        id="nav-wm-btn"
+        type="button"
+        class="interactive flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 hover:bg-accent/30 border border-accentBright/35 text-xs font-mono text-purple-200 transition-all"
+      >
+        <span class="w-2 h-2 rounded-full bg-accentBright animate-pulse"></span>
+        <span>Watermark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 5. MAIN TIMELINE CONTAINER                                -->
+  <!-- ========================================================= -->
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-24">
+    <!-- Continuous Vertical Timeline Spine -->
+    <div class="relative pl-8 sm:pl-14 md:pl-20">
+      <div class="timeline-spine absolute left-[6px] sm:left-[18px] md:left-[26px] top-6 bottom-8 w-[2px] rounded-full"></div>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 1: START / HERO                                 -->
+      <!-- ======================================================= -->
+      <section id="start" data-section="start" class="relative min-h-[84vh] flex flex-col justify-center py-14 sm:py-20">
+        <!-- Timeline Node -->
+        <span class="timeline-node active absolute -left-[32px] sm:-left-[44px] md:-left-[60px] top-[5.25rem] sm:top-[6.75rem]" data-node="start"></span>
+
+        <div class="reveal">
+          <p class="font-mono text-xs sm:text-sm text-muted tracking-wider mb-5">
+            Start <span class="text-accentBright">/&gt;</span>
+          </p>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white mb-6 max-w-4xl">
+            Hi, my name is <br class="hidden sm:inline" />
+            <span class="purple-gradient-text">Shabas Shareef MTP</span>
+          </h1>
+
+          <!-- Kinetic Rotating Typewriter Line -->
+          <div class="font-display font-semibold text-xl sm:text-3xl lg:text-4xl text-slate-200 mb-8 min-h-[3.2rem] sm:min-h-[3.6rem] flex flex-wrap items-center gap-x-2">
+            <span class="text-muted font-normal">i design and create</span>
+            <span id="typewriter-text" class="text-white"></span>
+            <span class="type-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="text-sm sm:text-base text-muted max-w-xl leading-relaxed mb-10">
+            Multidisciplinary visual creator crafting high-impact video edits, brand identities, motion graphics, retouched photography, growth campaigns, and modern web experiences.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#skills"
+              class="interactive px-7 py-3.5 rounded-full font-mono text-xs sm:text-sm font-semibold bg-accent hover:bg-accentBright text-white shadow-[0_0_30px_rgba(89,24,223,0.45)] transition-all duration-300"
+            >
+              Explore Skills -&gt;
+            </a>
+            <button
+              id="hero-contact-btn"
+              type="button"
+              class="interactive px-7 py-3.5 rounded-full font-mono text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-slate-200 transition-all"
+            >
+              Get in Touch
+            </button>
+          </div>
+        </div>
+
+        <!-- Scroll Cue Along Left Spine -->
+        <a href="#skills" class="interactive group inline-flex items-center gap-3 mt-16 sm:mt-24 font-mono text-xs text-muted hover:text-purple-300 transition-colors w-fit">
+          <span class="px-2 py-0.5 rounded bg-accent/20 border border-accentBright/30 text-purple-300 tracking-widest">SCROLL</span>
+          <span>Let me show you...</span>
+          <svg class="w-4 h-4 animate-bounce text-accentBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 2: SKILLS SHOWCASE (YASIO.DEV 3D WORK CARDS)    -->
+      <!-- ======================================================= -->
+      <section id="skills" data-section="skills" class="relative py-20 sm:py-28">
+        <!-- Timeline Node -->
+        <span class="timeline-node absolute -left-[32px] sm:-left-[44px] md:-left-[60px] top-[5.35rem] sm:top-[7.35rem]" data-node="skills"></span>
+
+        <div class="reveal mb-14">
+          <p class="font-mono text-xs sm:text-sm text-muted tracking-wider mb-3">
+            Skills <span class="text-accentBright">/&gt;</span>
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-3">
+            Selected Creative Disciplines
+          </h2>
+          <p class="text-sm sm:text-base text-muted max-w-xl">
+            Click any showcase card to inspect deliverables, tools, or upload your own sample preview photo directly into the card.
+          </p>
+        </div>
+
+        <!-- Asymmetric Staggered 2-Column Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-14 sm:gap-y-20"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 3: INTERACTIVE CODE-EDITOR ABOUT SECTION        -->
+      <!-- ======================================================= -->
+      <section id="about" data-section="about" class="relative py-20 sm:py-28">
+        <!-- Timeline Node -->
+        <span class="timeline-node absolute -left-[32px] sm:-left-[44px] md:-left-[60px] top-[5.35rem] sm:top-[7.35rem]" data-node="about"></span>
+
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs sm:text-sm text-muted tracking-wider mb-3">
+            About <span class="text-accentBright">/&gt;</span>
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+            Behind the Craft
+          </h2>
+        </div>
+
+        <!-- IDE Code Window -->
+        <div class="reveal rounded-2xl bg-[#100e18]/90 border border-white/10 shadow-2xl overflow-hidden backdrop-blur-md">
+          <!-- Window Top Bar -->
+          <div class="px-4 py-3 bg-[#181424] border-b border-white/[0.07] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-xs text-muted">ShabasShareefMTP.js</span>
+            <span class="font-mono text-[11px] text-accentBright">UTF-8</span>
+          </div>
+
+          <!-- Numbered Syntax-Highlighted Lines (01–26) -->
+          <div id="code-editor-body" class="p-3 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 4: CONTACT SECTION                              -->
+      <!-- ======================================================= -->
+      <section id="contact" data-section="contact" class="relative py-20 sm:py-28">
+        <!-- Timeline Node -->
+        <span class="timeline-node absolute -left-[32px] sm:-left-[44px] md:-left-[60px] top-[5.35rem] sm:top-[7.35rem]" data-node="contact"></span>
+
+        <div class="reveal">
+          <p class="font-mono text-xs sm:text-sm text-muted tracking-wider mb-3">
+            Contact <span class="text-accentBright">/&gt;</span>
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+            Find me on:
+          </h2>
+          <p class="text-sm sm:text-base text-muted max-w-lg mb-10">
+            Ready to elevate your brand, edit your next viral video, or build a standout website? Let's connect.
+          </p>
+
+          <!-- Interactive Social / Contact Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">IG</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">Instagram</p>
+                  <p class="font-mono text-xs text-muted">@shabasshareef.mtp</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </a>
+
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">YT</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">YouTube</p>
+                  <p class="font-mono text-xs text-muted">Shabas Shareef MTP</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </a>
+
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">Bē</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">Behance</p>
+                  <p class="font-mono text-xs text-muted">/shabasshareefmtp</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">IN</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">LinkedIn</p>
+                  <p class="font-mono text-xs text-muted">Shabas Shareef MTP</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </a>
+
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">WA</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">WhatsApp</p>
+                  <p class="font-mono text-xs text-muted">Direct Chat</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </a>
+
+            <button id="email-card-btn" type="button" class="interactive group flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] hover:bg-accent/20 border border-white/10 hover:border-accentBright/50 transition-all text-left">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold group-hover:bg-accent group-hover:text-white transition-colors">@</span>
+                <div>
+                  <p class="font-semibold text-sm text-white">Email</p>
+                  <p class="font-mono text-xs text-muted">hello@shabasshareef.mtp</p>
+                </div>
+              </div>
+              <span class="text-muted group-hover:text-white group-hover:translate-x-1 transition-all">-&gt;</span>
+            </button>
+          </div>
+
+          <!-- Primary Glowing Get in Touch CTA -->
+          <button
+            id="contact-cta-btn"
+            type="button"
+            class="interactive px-9 py-4 rounded-full font-mono text-sm font-semibold bg-gradient-to-r from-accent to-accentBright hover:brightness-110 text-white shadow-[0_0_35px_rgba(89,24,223,0.55)] transition-all duration-300 active:scale-95"
+          >
+            Get in Touch
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-muted">
+      <p>&copy; <span id="year"></span> SHABAS SHAREEF MTP. Crafted with code &amp; motion.</p>
+      <p class="text-purple-400/70">&lt;SHABAS /&gt;</p>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 6. FLOATING WATERMARK STUDIO CONTROL (BOTTOM-RIGHT)       -->
+  <!-- ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div
+      id="watermark-panel"
+      class="hidden w-72 p-4 rounded-2xl bg-[#13101d]/95 backdrop-blur-xl border border-accentBright/30 shadow-2xl"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-purple-200">Watermark Studio</span>
+        <button id="close-wm-panel" type="button" class="text-muted hover:text-white p-1" aria-label="Close watermark panel">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Upload Local Photo -->
+      <label class="interactive flex items-center justify-center gap-2 w-full py-2.5 px-3 mb-4 rounded-xl bg-accent/25 hover:bg-accent/40 border border-accentBright/40 text-xs font-mono text-purple-100 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        <span>Upload Your Photo</span>
+        <input id="watermark-upload" type="file" accept="image/*" class="hidden" />
+      </label>
+
+      <!-- Opacity Slider (5% to 40%) -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between font-mono text-xs text-muted mb-1.5">
+          <span>Opacity</span>
+          <span id="opacity-value" class="text-purple-300">14%</span>
+        </div>
+        <input id="opacity-slider" type="range" min="5" max="40" value="14" class="w-full" />
+      </div>
+
+      <!-- Filter Mode Selector -->
+      <div>
+        <span class="block font-mono text-xs text-muted mb-2">Filter Mode</span>
+        <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+          <button type="button" data-wm-mode="duotone" class="wm-mode-btn py-1.5 rounded-lg bg-accent text-white border border-accentBright/50 transition-all">Duotone</button>
+          <button type="button" data-wm-mode="grayscale" class="wm-mode-btn py-1.5 rounded-lg bg-white/5 text-muted hover:text-white border border-white/10 transition-all">Grayscale</button>
+          <button type="button" data-wm-mode="natural" class="wm-mode-btn py-1.5 rounded-lg bg-white/5 text-muted hover:text-white border border-white/10 transition-all">Natural</button>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="watermark-fab"
+      type="button"
+      class="interactive flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#181426]/90 hover:bg-accent border border-accentBright/40 backdrop-blur-xl shadow-lg font-mono text-xs text-purple-100 transition-all duration-300"
+    >
+      <svg class="w-4 h-4 text-accentBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+      <span>Watermark Photo</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7. LIGHTBOX SKILL DETAIL MODAL                            -->
+  <!-- ========================================================= -->
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#14111f] border border-accentBright/30 shadow-2xl">
+      <button id="close-skill-modal" type="button" class="interactive absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-slate-300 hover:text-white hover:bg-accent transition-colors" aria-label="Close skill modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Large Model / Showcase Photo -->
+      <div class="relative h-56 sm:h-72 w-full overflow-hidden bg-[#1b162b]">
+        <img id="modal-photo" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#14111f] via-[#14111f]/30 to-transparent"></div>
+        <span id="modal-index" class="absolute bottom-4 left-6 font-mono text-xs px-2.5 py-1 rounded-full bg-accent/80 text-white"></span>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white mb-2"></h3>
+        <p id="modal-summary" class="text-sm text-muted leading-relaxed mb-6"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-accentBright mb-3">Key Deliverables</h4>
+            <ul id="modal-deliverables" class="space-y-2 text-sm text-slate-200"></ul>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-accentBright mb-3">Tools &amp; Stack</h4>
+            <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Modal Actions: Book This Skill + Replace Preview Photo -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <button
+            id="modal-book-btn"
+            type="button"
+            class="interactive w-full sm:flex-1 py-3.5 px-6 rounded-xl font-mono text-xs sm:text-sm font-semibold bg-gradient-to-r from-accent to-accentBright hover:brightness-110 text-white transition-all"
+          >
+            Book This Skill
+          </button>
+          <label class="interactive w-full sm:w-auto py-3.5 px-5 rounded-xl font-mono text-xs text-center bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-purple-200 cursor-pointer transition-all">
+            Replace Preview Photo
+            <input id="skill-photo-upload" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 8. PROJECT INQUIRY MODAL                                  -->
+  <!-- ========================================================= -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-3xl bg-[#14111f] border border-accentBright/30 p-6 sm:p-8 shadow-2xl">
+      <button id="close-contact-modal" type="button" class="interactive absolute top-5 right-5 p-2 rounded-full text-muted hover:text-white hover:bg-white/10 transition-colors" aria-label="Close inquiry modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="font-mono text-xs text-accentBright mb-1">Contact /&gt;</p>
+      <h3 class="font-display font-bold text-2xl text-white mb-2">Start a Project</h3>
+      <p class="text-xs sm:text-sm text-muted mb-6">Select a discipline and tell Shabas about your vision.</p>
+
+      <form id="contact-form" class="space-y-4">
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5" for="contact-name">Your Name</label>
+          <input id="contact-name" type="text" required placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-accentBright focus:outline-none text-sm text-white placeholder-slate-500" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5" for="contact-email">Email</label>
+          <input id="contact-email" type="email" required placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-accentBright focus:outline-none text-sm text-white placeholder-slate-500" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5" for="contact-skill">Skill / Service</label>
+          <select id="contact-skill" class="w-full px-4 py-2.5 rounded-xl bg-[#1b162b] border border-white/10 focus:border-accentBright focus:outline-none text-sm text-white">
+            <option>Video Editor</option>
+            <option>Graphic Designer</option>
+            <option>Digital Marketer</option>
+            <option>Photo Editor</option>
+            <option>Motion Graphics</option>
+            <option>Web Designer</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slate-300 mb-1.5" for="contact-brief">Project Brief</label>
+          <textarea id="contact-brief" rows="3" required placeholder="Timeline, goals, or creative references..." class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-accentBright focus:outline-none text-sm text-white placeholder-slate-500 resize-none"></textarea>
+        </div>
+        <button type="submit" class="interactive w-full py-3.5 rounded-xl font-mono text-sm font-semibold bg-gradient-to-r from-accent to-accentBright hover:brightness-110 text-white transition-all">
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 9. CUSTOM TOAST NOTIFICATION                              -->
+  <!-- ========================================================= -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#1a152b] border border-accentBright/50 font-mono text-xs text-purple-100 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Notification
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: INTERACTIVITY, 3D CARDS, CODE BIO & MOTION    -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------------------------------------------------------
+         1. SKILLS DATA WITH CURATED MODEL / SHOWCASE PHOTOS
+      --------------------------------------------------------- */
+      const skills = [
+        {
+          index: '00',
+          title: 'Video Editor',
+          photo: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Video+Editor',
+          summary: 'Cinematic storytelling, precision pacing, color grading, and immersive sound design tailored for brands, creators, and viral short-form media.',
+          deliverables: [
+            'Commercial & Brand Promo Films',
+            'High-Retention YouTube & Reels Cuts',
+            'Color Grading & Audio Mastering',
+            'Event & Music Video Editing'
+          ],
+          tools: ['Premiere Pro', 'DaVinci Resolve', 'Audition', 'CapCut Pro']
+        },
+        {
+          index: '01',
+          title: 'Graphic Designer',
+          photo: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Graphic+Designer',
+          summary: 'Distinctive visual identities, poster art, and cohesive brand systems engineered to capture attention across digital and print media.',
+          deliverables: [
+            'Logo & Brand Identity Systems',
+            'Social Media & Ad Creatives',
+            'Event Posters & Editorial Layouts',
+            'Packaging & Print Collateral'
+          ],
+          tools: ['Illustrator', 'Photoshop', 'InDesign', 'Figma']
+        },
+        {
+          index: '02',
+          title: 'Digital Marketer',
+          photo: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Digital+Marketer',
+          summary: 'Performance-driven growth campaigns, audience targeting, and analytics-backed strategies that turn attention into measurable results.',
+          deliverables: [
+            'Meta & Google Performance Ads',
+            'Social Media Growth Strategy',
+            'SEO & Conversion Funnel Setup',
+            'Campaign Analytics & Reporting'
+          ],
+          tools: ['Meta Ads', 'Google Analytics', 'SEO Suite', 'Copywriting']
+        },
+        {
+          index: '03',
+          title: 'Photo Editor',
+          photo: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Photo+Editor',
+          summary: 'High-end studio retouching, editorial color grading, and seamless composite artistry that elevate every frame to magazine quality.',
+          deliverables: [
+            'Fashion & Portrait Retouching',
+            'Product Photography Enhancement',
+            'Cinematic Color Alchemy & LUTs',
+            'Creative Compositing & Cleanup'
+          ],
+          tools: ['Lightroom', 'Photoshop', 'Camera Raw', 'Capture One']
+        },
+        {
+          index: '04',
+          title: 'Motion Graphics',
+          photo: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Motion+Graphics',
+          summary: 'Kinetic typography, 2D/3D logo animations, and fluid visual effects that bring static brands and interfaces to life.',
+          deliverables: [
+            'Animated Brand & Logo Reveals',
+            'Kinetic Typography & Explainers',
+            'Social Motion Packs & Overlays',
+            'UI Micro-Interaction Prototypes'
+          ],
+          tools: ['After Effects', 'Blender', 'Cinema 4D', 'Lottie']
+        },
+        {
+          index: '05',
+          title: 'Web Designer',
+          photo: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x600/1b152b/a78bfa?text=Web+Designer',
+          summary: 'Responsive, dark-mode-ready interactive websites built with clean modern code, fluid motion, and sharp visual hierarchy.',
+          deliverables: [
+            'Custom Portfolio & Brand Sites',
+            'High-Converting Landing Pages',
+            'Interactive UI/UX Design',
+            'Responsive HTML/CSS/JS Builds'
+          ],
+          tools: ['HTML5 / CSS3', 'JavaScript', 'Tailwind CSS', 'Figma']
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         2. RENDER YASIO.DEV STAGGERED 3D WORK CARDS
+      --------------------------------------------------------- */
+      const skillsGrid = document.getElementById('skills-grid');
+
+      function renderSkillCards() {
+        skillsGrid.innerHTML = '';
+        skills.forEach((skill, i) => {
+          // Asymmetric stagger: push right-column cards slightly down on desktop
+          const staggerClass = i % 2 === 1 ? 'md:mt-14' : '';
+
+          const wrapper = document.createElement('div');
+          wrapper.className = `reveal ${staggerClass}`;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'work-card interactive group relative w-full text-left rounded-2xl overflow-visible focus:outline-none';
+          card.innerHTML = `
+            <div class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden border border-white/10 group-hover:border-accentBright/50 bg-[#1a152a] transition-colors">
+              <img
+                id="card-img-${i}"
+                src="${skill.photo}"
+                alt="${skill.title} Showcase"
+                onerror="this.onerror=null; this.src='${skill.fallback}';"
+                class="work-card-img w-full h-full object-cover"
+              />
+              <!-- Dark Purple Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#0f0d15]/90 via-[#1f1338]/45 to-accent/20 group-hover:via-[#1f1338]/25 transition-all duration-500"></div>
+            </div>
+
+            <!-- Overlapping Left-Edge Title Block (Signature yasio.dev look) -->
+            <div class="work-card-title absolute left-4 sm:-left-6 bottom-6 z-20 max-w-[85%]">
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight mb-2 group-hover:text-purple-200 transition-colors">
+                ${skill.title}
+              </h3>
+              <div class="w-16 h-[2px] bg-accentBright mb-2.5 group-hover:w-28 transition-all duration-300"></div>
+              <div class="flex items-center gap-3 font-mono text-xs text-purple-200/90">
+                <span>${skill.index}</span>
+                <span class="group-hover:translate-x-1.5 transition-transform duration-300">-&gt;</span>
+              </div>
+            </div>
+          `;
+
+          // 3D Perspective Tilt on Mousemove
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+            const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+          });
+
+          card.addEventListener('click', () => openSkillModal(i));
+          wrapper.appendChild(card);
+          skillsGrid.appendChild(wrapper);
+        });
+      }
+
+      renderSkillCards();
+
+      /* ---------------------------------------------------------
+         3. RENDER INTERACTIVE CODE-EDITOR ABOUT SECTION (26 LINES)
+      --------------------------------------------------------- */
+      const codeLines = [
+        `<span class="tok-kw">class</span> <span class="tok-cls">ShabasShareefMTP</span> <span class="tok-punc">{</span>`,
+        `  <span class="tok-cmt">// Crafting visuals, motion &amp; digital experiences.</span>`,
+        `  <span class="tok-kw">constructor</span><span class="tok-punc">() {</span>`,
+        `    <span class="tok-prop">this.name</span> <span class="tok-punc">=</span> <span class="tok-str">'Shabas Shareef MTP'</span><span class="tok-punc">;</span>`,
+        `    <span class="tok-prop">this.brand</span> <span class="tok-punc">=</span> <span class="tok-str">'&lt;SHABAS /&gt; Creative Studio'</span><span class="tok-punc">;</span>`,
+        `    <span class="tok-prop">this.location</span> <span class="tok-punc">=</span> <span class="tok-str">'Kerala, India — Working Worldwide'</span><span class="tok-punc">;</span>`,
+        `  <span class="tok-punc">}</span>`,
+        ``,
+        `  <span class="tok-fn">skills</span><span class="tok-punc">() {</span>`,
+        `    <span class="tok-kw">return</span> <span class="tok-punc">[</span>`,
+        `      <span class="tok-str">'Video Editor'</span><span class="tok-punc">,</span>      <span class="tok-str">'Graphic Designer'</span><span class="tok-punc">,</span>`,
+        `      <span class="tok-str">'Digital Marketer'</span><span class="tok-punc">,</span>  <span class="tok-str">'Photo Editor'</span><span class="tok-punc">,</span>`,
+        `      <span class="tok-str">'Motion Graphics'</span><span class="tok-punc">,</span>   <span class="tok-str">'Web Designer'</span>`,
+        `    <span class="tok-punc">];</span>`,
+        `  <span class="tok-punc">}</span>`,
+        ``,
+        `  <span class="tok-fn">creativeStack</span><span class="tok-punc">() {</span>`,
+        `    <span class="tok-kw">return</span> <span class="tok-punc">{</span>`,
+        `      <span class="tok-prop">video</span><span class="tok-punc">:</span>  <span class="tok-punc">[</span><span class="tok-str">'Premiere Pro'</span><span class="tok-punc">,</span> <span class="tok-str">'After Effects'</span><span class="tok-punc">,</span> <span class="tok-str">'DaVinci'</span><span class="tok-punc">],</span>`,
+        `      <span class="tok-prop">design</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">'Photoshop'</span><span class="tok-punc">,</span> <span class="tok-str">'Illustrator'</span><span class="tok-punc">,</span> <span class="tok-str">'Figma'</span><span class="tok-punc">],</span>`,
+        `      <span class="tok-prop">web</span><span class="tok-punc">:</span>    <span class="tok-punc">[</span><span class="tok-str">'HTML5'</span><span class="tok-punc">,</span> <span class="tok-str">'Tailwind CSS'</span><span class="tok-punc">,</span> <span class="tok-str">'JavaScript'</span><span class="tok-punc">]</span>`,
+        `    <span class="tok-punc">};</span>`,
+        `  <span class="tok-punc">}</span>`,
+        ``,
+        `  <span class="tok-fn">availability</span><span class="tok-punc">() {</span> <span class="tok-kw">return</span> <span class="tok-str">'Open for Freelance &amp; Collabs'</span><span class="tok-punc">; }</span>`,
+        `<span class="tok-punc">}</span>`
+      ];
+
+      const codeBody = document.getElementById('code-editor-body');
+      codeBody.innerHTML = codeLines
+        .map((html, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          return `<div class="code-line"><span class="line-num">${num}</span><pre class="whitespace-pre">${html || ' '}</pre></div>`;
+        })
+        .join('');
+
+      /* ---------------------------------------------------------
+         4. HERO TYPEWRITER ANIMATION
+      --------------------------------------------------------- */
+      const phrases = [
+        'cinematic videos',
+        'bold graphics',
+        'viral campaigns',
+        'retouched visuals',
+        'motion graphics',
+        'modern websites'
+      ];
+      const typeEl = document.getElementById('typewriter-text');
+      let pIdx = 0;
+      let cIdx = 0;
+      let deleting = false;
+
+      function tickTypewriter() {
+        const current = phrases[pIdx];
+        if (!deleting) {
+          typeEl.textContent = current.slice(0, cIdx + 1);
+          cIdx++;
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tickTypewriter, 1500);
+            return;
+          }
+        } else {
+          typeEl.textContent = current.slice(0, cIdx - 1);
+          cIdx--;
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+          }
+        }
+        setTimeout(tickTypewriter, deleting ? 40 : 78);
+      }
+      tickTypewriter();
+
+      /* ---------------------------------------------------------
+         5. SCROLL REVEAL & TIMELINE NODE HIGHLIGHTING
+      --------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('section[data-section]');
+      const nodes = document.querySelectorAll('.timeline-node[data-node]');
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('data-section');
+              nodes.forEach((node) => {
+                node.classList.toggle('active', node.getAttribute('data-node') === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -45% 0px' }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      /* ---------------------------------------------------------
+         6. CUSTOM TRAILING CURSOR & WATERMARK PARALLAX
+      --------------------------------------------------------- */
+      const cursor = document.getElementById('custom-cursor');
+      const wmImg = document.getElementById('watermark-img');
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let curX = mouseX;
+      let curY = mouseY;
+      let wmTargetX = 0, wmTargetY = 0;
+      let wmCurX = 0, wmCurY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (cursor) cursor.style.opacity = '1';
+
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        wmTargetX = nx * -16;
+        wmTargetY = ny * -16;
+      });
+
+      function animateCursorAndParallax() {
+        curX += (mouseX - curX) * 0.16;
+        curY += (mouseY - curY) * 0.16;
+        if (cursor) {
+          cursor.style.left = `${curX}px`;
+          cursor.style.top = `${curY}px`;
+        }
+
+        wmCurX += (wmTargetX - wmCurX) * 0.05;
+        wmCurY += (wmTargetY - wmCurY) * 0.05;
+        if (wmImg && !wmImg.classList.contains('hidden')) {
+          wmImg.style.transform = `scale(1.1) translate3d(${wmCurX.toFixed(2)}px, ${wmCurY.toFixed(2)}px, 0)`;
+        }
+        requestAnimationFrame(animateCursorAndParallax);
+      }
+      animateCursorAndParallax();
+
+      // Expand cursor on interactive elements
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('.interactive, a, button, label')) {
+          cursor && cursor.classList.add('cursor-expanded');
+        }
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest('.interactive, a, button, label')) {
+          cursor && cursor.classList.remove('cursor-expanded');
+        }
+      });
+
+      /* ---------------------------------------------------------
+         7. INTERACTIVE PARTICLE CONSTELLATION CANVAS
+      --------------------------------------------------------- */
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const pointer = { x: null, y: null, radius: 130 };
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      });
+      window.addEventListener('mouseout', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        const count = Math.min(Math.floor((canvas.width * canvas.height) / 24000), 60);
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            r: Math.random() * 1.5 + 0.6
+          });
+        }
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          if (pointer.x !== null && pointer.y !== null) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < pointer.radius && dist > 0) {
+              const push = (pointer.radius - dist) / pointer.radius;
+              p.x += (dx / dist) * push * 1.1;
+              p.y += (dy / dist) * push * 1.1;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(139, 92, 246, 0.45)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 115) * 0.14})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(drawParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      drawParticles();
+
+      /* ---------------------------------------------------------
+         8. WATERMARK STUDIO PANEL CONTROLS
+      --------------------------------------------------------- */
+      const wmPanel = document.getElementById('watermark-panel');
+      const toggleWmPanel = () => wmPanel.classList.toggle('hidden');
+
+      document.getElementById('watermark-fab').addEventListener('click', toggleWmPanel);
+      document.getElementById('nav-wm-btn').addEventListener('click', toggleWmPanel);
+      document.getElementById('close-wm-panel').addEventListener('click', () => wmPanel.classList.add('hidden'));
+
+      document.getElementById('watermark-upload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          wmImg.src = ev.target.result;
+          wmImg.classList.remove('hidden');
+          showToast('Watermark photo updated!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const opacitySlider = document.getElementById('opacity-slider');
+      const opacityVal = document.getElementById('opacity-value');
+      opacitySlider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        opacityVal.textContent = `${val}%`;
+        wmImg.style.opacity = (val / 100).toFixed(2);
+      });
+
+      const modeBtns = document.querySelectorAll('.wm-mode-btn');
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-wm-mode');
+          wmImg.classList.remove('watermark-duotone', 'watermark-grayscale', 'watermark-natural');
+          wmImg.classList.add(`watermark-${mode}`);
+
+          modeBtns.forEach((b) => {
+            b.className = 'wm-mode-btn py-1.5 rounded-lg bg-white/5 text-muted hover:text-white border border-white/10 transition-all';
+          });
+          btn.className = 'wm-mode-btn py-1.5 rounded-lg bg-accent text-white border border-accentBright/50 transition-all';
+        });
+      });
+
+      /* ---------------------------------------------------------
+         9. SKILL LIGHTBOX MODAL & PHOTO REPLACEMENT
+      --------------------------------------------------------- */
+      const skillModal = document.getElementById('skill-modal');
+      const modalPhoto = document.getElementById('modal-photo');
+      const skillPhotoUpload = document.getElementById('skill-photo-upload');
+      let activeSkillIdx = 0;
+
+      function openSkillModal(idx) {
+        activeSkillIdx = idx;
+        const skill = skills[idx];
+        modalPhoto.src = skill.photo;
+        modalPhoto.onerror = () => { modalPhoto.src = skill.fallback; };
+        document.getElementById('modal-index').textContent = `Skill ${skill.index}`;
+        document.getElementById('modal-title').textContent = skill.title;
+        document.getElementById('modal-summary').textContent = skill.summary;
+
+        document.getElementById('modal-deliverables').innerHTML = skill.deliverables
+          .map((d) => `<li class="flex items-start gap-2"><span class="text-accentBright font-mono">-&gt;</span><span>${d}</span></li>`)
+          .join('');
+
+        document.getElementById('modal-tools').innerHTML = skill.tools
+          .map((t) => `<span class="px-3 py-1 rounded-full font-mono text-xs bg-accent/15 border border-accentBright/30 text-purple-200">${t}</span>`)
+          .join('');
+
+        skillModal.classList.remove('hidden');
+        skillModal.classList.add('flex');
+      }
+
+      function closeSkillModal() {
+        skillModal.classList.add('hidden');
+        skillModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-skill-modal').addEventListener('click', closeSkillModal);
+      skillModal.addEventListener('click', (e) => {
+        if (e.target === skillModal) closeSkillModal();
+      });
+
+      // Replace preview photo in both modal and card live
+      skillPhotoUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          skills[activeSkillIdx].photo = ev.target.result;
+          modalPhoto.src = ev.target.result;
+          const cardImg = document.getElementById(`card-img-${activeSkillIdx}`);
+          if (cardImg) cardImg.src = ev.target.result;
+          showToast(`Updated ${skills[activeSkillIdx].title} photo!`);
+        };
+        reader.readAsDataURL(file);
+        skillPhotoUpload.value = '';
+      });
+
+      /* ---------------------------------------------------------
+         10. CONTACT INQUIRY MODAL & TOAST
+      --------------------------------------------------------- */
+      const contactModal = document.getElementById('contact-modal');
+      const contactSkillSelect = document.getElementById('contact-skill');
+      const contactForm = document.getElementById('contact-form');
+
+      function openContactModal(skillName) {
+        if (skillName) contactSkillSelect.value = skillName;
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+      }
+      function closeContactModal() {
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      }
+
+      document.getElementById('hero-contact-btn').addEventListener('click', () => openContactModal());
+      document.getElementById('contact-cta-btn').addEventListener('click', () => openContactModal());
+      document.getElementById('email-card-btn').addEventListener('click', () => openContactModal());
+      document.getElementById('modal-book-btn').addEventListener('click', () => {
+        closeSkillModal();
+        openContactModal(skills[activeSkillIdx].title);
+      });
+      document.getElementById('close-contact-modal').addEventListener('click', closeContactModal);
+      contactModal.addEventListener('click', (e) => {
+        if (e.target === contactModal) closeContactModal();
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeContactModal();
+        contactForm.reset();
+        showToast('Inquiry sent! Shabas will reply soon.');
+      });
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSkillModal();
+          closeContactModal();
+          wmPanel.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
